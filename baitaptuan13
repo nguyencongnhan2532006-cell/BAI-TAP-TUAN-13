@@ -98,9 +98,7 @@ int main() {
     cout << "Cay BST (duyet NLR):\n";
     duyetNLR(cay);
 
-    int canTim;
-    cout << "\n\nNhap nam sinh can tim: ";
-    cin >> canTim;
+    
 
     int soBuoc = 0;
 
