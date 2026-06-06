@@ -1,0 +1,125 @@
+#include <iostream>
+using namespace std;
+
+//======================
+// Khai báo Node
+//======================
+struct Node {
+    int namSinh;
+    Node* trai;
+    Node* phai;
+
+    Node(int x)
+        : namSinh(x), trai(nullptr), phai(nullptr) {}
+};
+
+typedef Node* Cay;
+
+//======================
+// Thêm node vào BST
+// Quy ước:
+// <= sang trái
+// > sang phải
+//======================
+void themNode(Cay& t, int x) {
+    if (t == nullptr) {
+        t = new Node(x);
+        return;
+    }
+
+    if (x <= t->namSinh)
+        themNode(t->trai, x);
+    else
+        themNode(t->phai, x);
+}
+
+//======================
+// Tìm kiếm BST
+// Có đếm số bước duyệt
+//======================
+Node* timKiem(Cay t, int x, int& soBuoc) {
+    soBuoc++;
+
+    if (t == nullptr)
+        return nullptr;
+
+    if (t->namSinh == x)
+        return t;
+
+    if (x < t->namSinh)
+        return timKiem(t->trai, x, soBuoc);
+    else
+        return timKiem(t->phai, x, soBuoc);
+}
+
+//======================
+// Duyệt NLR
+//======================
+void duyetNLR(Cay t) {
+    if (t != nullptr) {
+        cout << t->namSinh << " ";
+        duyetNLR(t->trai);
+        duyetNLR(t->phai);
+    }
+}
+
+//======================
+// Giải phóng bộ nhớ
+//======================
+void xoaCay(Cay& t) {
+    if (t != nullptr) {
+        xoaCay(t->trai);
+        xoaCay(t->phai);
+        delete t;
+        t = nullptr;
+    }
+}
+
+//======================
+// Main
+//======================
+int main() {
+
+    Cay cay = nullptr;
+
+    int dsNam[] = {
+        2001, 2002, 2006, 2007,
+        2003, 2004, 2005,
+        2001, 1999, 2004
+    };
+
+    int n = sizeof(dsNam) / sizeof(dsNam[0]);
+
+    // Tạo BST
+    for (int i = 0; i < n; i++) {
+        themNode(cay, dsNam[i]);
+    }
+
+    cout << "Cay BST (duyet NLR):\n";
+    duyetNLR(cay);
+
+    int canTim;
+    cout << "\n\nNhap nam sinh can tim: ";
+    cin >> canTim;
+
+    int soBuoc = 0;
+
+    Node* ketQua = timKiem(cay, canTim, soBuoc);
+
+    cout << "\nKet qua tim kiem:\n";
+
+    if (ketQua != nullptr) {
+        cout << "Tim thay sinh vien co nam sinh "
+             << ketQua->namSinh << endl;
+    }
+    else {
+        cout << "Khong tim thay." << endl;
+    }
+
+    cout << "So nut da duyet: "
+         << soBuoc << endl;
+
+    xoaCay(cay);
+
+    return 0;
+}
